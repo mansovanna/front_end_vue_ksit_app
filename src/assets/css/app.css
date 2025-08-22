@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import 'tailwindcss';
+
+body {
+  font-family: 'Roboto', 'Asap', 'Kantumruy Pro', 'Roboto Slab', sans-serif;
+}
+
+@theme {
+  --font-roboto: 'Roboto', 'sans-serif';
+  --font-asap: 'Asap', 'sans-serif';
+  --font-kantumruy-pro: 'Kantumruy Pro', 'sans-serif';
+  --font-roboto-slab: 'Roboto Slab', 'serif';
+  --color-box: #ffefe6;
+  --color-primary: #112dff;
+  --color-info: #11a4ff;
+  --color-secondary: #6c11ff;
+}
+
+@layer utilities {
+  /* base scrollbar hidden */
+  .sidebar-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    background: transparent;
+  }
+
+  .sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background-color: transparent; /* hide thumb */
+    border-radius: 9999px;
+    transition: background-color 0.3s ease;
+  }
+
+  /* show on hover */
+  .sidebar-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: #9ca3af; /* gray-400 */
+  }
+}
