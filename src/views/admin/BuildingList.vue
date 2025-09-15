@@ -1,177 +1,181 @@
-<!-- BuildingList.vue -->
 <script setup lang="ts">
-import AdminLayout from '@/layouts/AdminLayout.vue'
-import { Arrow, View, Edit, Close, Search, CSV } from '@/stores/icon'
-import { useRoute } from 'vue-router'
+import { Arror, Delete, Edit, Search, View } from '@/stores/icons'
+import { useRoute, useRouter } from 'vue-router'
+import Loading from '@/widgets/Loading.vue'
+import { onMounted } from 'vue'
+import { useStoreBuilding } from '@/stores/building'
+import CreateBuildingForm from '@/components/CreateBuildingForm.vue'
+import UpdateBuildingForm from '@/components/UpdateBuildingForm.vue'
 
+//------------------
 const route = useRoute()
+const router = useRouter()
+const buildingStore = useStoreBuilding()
+
+const viewFunction = (id: number) => {
+  if (!id) {
+    console.warn('Missing ID for navigation.')
+    return
+  }
+
+  router.push({ name: 'building-detail', params: { id } })
+}
+
+onMounted(() => {
+  buildingStore.getBuildingAll()
+})
 </script>
 
 <template>
-  <AdminLayout>
-    <div class="w-full space-y-3">
-      <!-- Breadcrumb + Search + Add Building + Download CSV -->
-      <div
-        class="w-full p-4 bg-white rounded-md font-kantumruy-pro border border-slate-400 space-y-3"
-      >
-        <div class="flex items-center text-[16px] gap-2">
-          <router-link :to="{ name: 'dashboard' }" class="text-slate-400 hover:text-slate-500">
-            Dashboard
-          </router-link>
-          <component :is="Arrow" class="w-4 h-4" />
-          <span class="capitalize">{{ route.name }}</span>
-        </div>
-        <hr class="text-slate-300" />
-
-        <div class="flex justify-between">
-          <div class="w-1/2 relative">
-            <input
-              type="text"
-              placeholder="Search..."
-              class="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-
-            <span class="absolute top-0 left-0 bottom-0 flex justify-start items-center p-2"
-              ><component :is="Search" class="text-slate-400"></component
-            ></span>
-          </div>
-
-          <!-- Buttons -->
-          <div class="flex gap-2">
-            <button
-              class="flex justify-center items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-md cursor-pointer hover:shadow-xl active:bg-blue-400"
-            >
-              <component :is="Close"></component>
-              <span>Building</span>
-            </button>
-            <button
-              class="flex justify-center items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-md cursor-pointer hover:shadow-xl active:bg-green-400"
-            >
-              <component :is="CSV"></component>
-              <span>Download</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Building Table -->
-      <div class="w-full bg-white rounded-xl shadow-md overflow-hidden">
-        <div class="overflow-x-auto max-h-[500px]">
-          <table class="min-w-full border border-gray-200 text-nowrap">
-            <!-- Table Header -->
-            <thead
-              class="bg-secondary text-white text-sm uppercase tracking-wide sticky top-0 z-10"
-            >
-              <tr>
-                <th class="px-6 py-3 text-left">#</th>
-                <th class="px-6 py-3 text-left">Building Name</th>
-                <th class="px-6 py-3 text-left">Location</th>
-                <th class="px-6 py-3 text-left">Floors</th>
-                <th class="px-6 py-3 text-left">Capacity</th>
-                <th class="px-6 py-3 text-left">Status</th>
-                <th class="px-6 py-3 text-left">Action</th>
-              </tr>
-            </thead>
-
-            <!-- Table Body -->
-            <tbody class="divide-y divide-gray-200 text-sm">
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="px-6 py-4 font-medium text-gray-700">1</td>
-                <td class="px-6 py-4">Building A</td>
-                <td class="px-6 py-4">North Campus</td>
-                <td class="px-6 py-4">5</td>
-                <td class="px-6 py-4">200</td>
-                <td class="px-6 py-4">
-                  <span
-                    class="px-3 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full"
-                  >
-                    Active
-                  </span>
-                </td>
-                <td class="px-6 py-4">
-                  <div class="flex items-center gap-2">
-                    <button
-                      class="p-1 rounded-lg bg-blue-500 text-white hover:bg-blue-600"
-                      title="View"
-                    >
-                      <component :is="View" class="w-4 h-4" />
-                    </button>
-                    <button
-                      class="p-1 rounded-lg bg-yellow-500 text-white hover:bg-yellow-600"
-                      title="Edit"
-                    >
-                      <component :is="Edit" class="w-4 h-4" />
-                    </button>
-                    <button
-                      class="p-1 rounded-lg bg-red-500 text-white hover:bg-red-600"
-                      title="Delete"
-                    >
-                      <component :is="Close" class="w-4 h-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="px-6 py-4 font-medium text-gray-700">2</td>
-                <td class="px-6 py-4">Building B</td>
-                <td class="px-6 py-4">South Campus</td>
-                <td class="px-6 py-4">3</td>
-                <td class="px-6 py-4">120</td>
-                <td class="px-6 py-4">
-                  <span
-                    class="px-3 py-1 text-xs font-semibold text-yellow-700 bg-yellow-100 rounded-full"
-                  >
-                    Maintenance
-                  </span>
-                </td>
-                <td class="px-6 py-4">
-                  <div class="flex items-center gap-2">
-                    <button
-                      class="p-1 rounded-lg bg-blue-500 text-white hover:bg-blue-600"
-                      title="View"
-                    >
-                      <component :is="View" class="w-4 h-4" />
-                    </button>
-                    <button
-                      class="p-1 rounded-lg bg-yellow-500 text-white hover:bg-yellow-600"
-                      title="Edit"
-                    >
-                      <component :is="Edit" class="w-4 h-4" />
-                    </button>
-                    <button
-                      class="p-1 rounded-lg bg-red-500 text-white hover:bg-red-600"
-                      title="Delete"
-                    >
-                      <component :is="Close" class="w-4 h-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+  <CreateBuildingForm v-if="buildingStore.moduleFormCreate" />
+  <UpdateBuildingForm v-if="false" />
+  <div class="w-full flex flex-col gap-3 dark:text-white">
+    <div
+      class="w-full p-4 border border-slate-300 flex flex-col gap-2 rounded-xl bg-white dark:border-slate-600 dark:bg-slate-950"
+    >
+      <div class="w-full flex justify-between items-center">
+        <div class="flex flex-row justify-start items-center">
+          <router-link :to="{ name: 'dashboard' }" class="text-slate-400">ទំព័រដើម</router-link>
+          <component :is="Arror" class="size-5"></component>
+          <p class="capitalize">{{ route.name }}</p>
         </div>
 
-        <!-- Pagination -->
-        <div
-          class="flex items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50"
+        <!-- ប៊ូតុងបន្ថែមស្ថានទី -->
+        <button
+          @click="buildingStore.toggleCreateModal"
+          class="px-[16px] py-[10px] bg-blue-500 rounded-lg cursor-pointer font-Kantumruy text-white"
         >
-          <p class="text-sm text-gray-600">Showing 1 to 2 of 20 buildings</p>
-          <div class="flex gap-2">
-            <button class="p-2 bg-gray-200 rounded-lg hover:bg-gray-300">
-              <component :is="Arrow" class="w-4 h-4 rotate-180" />
-            </button>
-            <button class="px-3 py-1 text-sm bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-              1
-            </button>
-            <button class="px-3 py-1 text-sm bg-gray-200 rounded-lg hover:bg-gray-300">2</button>
-            <button class="px-3 py-1 text-sm bg-gray-200 rounded-lg hover:bg-gray-300">3</button>
-            <button class="p-2 bg-gray-200 rounded-lg hover:bg-gray-300">
-              <component :is="Arrow" class="w-4 h-4" />
-            </button>
+          + បន្ថែមស្ថានទី
+        </button>
+      </div>
+      <hr class="text-slate-300" />
+      <div>
+        <div class="relative">
+          <input
+            type="text"
+            class="w-full p-3 pl-12 border border-slate-400 rounded-md focus:outline-blue-400 focus:ring-4 focus:ring-blue-200"
+            placeholder="ស្វែងរក..."
+          />
+          <div
+            class="absolute top-0 left-0 bottom-0 p-3 flex justify-center items-center text-slate-500"
+          >
+            <component :is="Search"></component>
           </div>
         </div>
       </div>
     </div>
-  </AdminLayout>
+
+    <!-- ------------------------------------------- -->
+    <div
+      v-if="buildingStore.isLoading"
+      class="w-full overflow-x-auto text-nowrap border border-slate-300 flex flex-col gap-2 rounded-xl bg-white dark:border-slate-600 dark:bg-slate-950"
+    >
+      <Loading />
+    </div>
+    <!-- <div
+      v-else-if="staffStore.staff_list.length <= 0"
+      class="w-full overflow-x-auto text-nowrap border border-slate-300 flex flex-col gap-2 rounded-xl bg-white dark:border-slate-600 dark:bg-slate-950"
+    >
+      <p>មិនមានទិន្នន័យ</p>
+    </div> -->
+
+    <div
+      v-else
+      class="w-full border overflow-clip border-slate-300 rounded-xl bg-white dark:border-slate-600 dark:bg-slate-950"
+    >
+      <div class="w-full overflow-x-auto text-nowrap flex flex-col gap-2">
+        <!--  -->
+        <table class="min-w-full table-auto border-collapse text-left">
+          <thead class="bg-sky-700 text-white dark:text-gray-200">
+            <tr>
+              <th class="px-4 py-2 border-b dark:border-gray-700 border-slate-200">លេខរៀង</th>
+              <th class="px-4 py-2 border-b dark:border-gray-700 border-slate-200">ឈ្មោះស្ថានទី</th>
+              <th class="px-4 py-2 border-b dark:border-gray-700 border-slate-200">ភេទ</th>
+              <th class="px-4 py-2 border-b dark:border-gray-700 border-slate-200 text-center">
+                ចំនួនបន្ទប់សរុប
+              </th>
+              <th class="px-4 py-2 border-b dark:border-gray-700 border-slate-200 text-center">
+                សកម្មភាព
+              </th>
+            </tr>
+          </thead>
+          <tbody
+            class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 border-slate-200"
+          >
+            <!-- Table rows go here -->
+
+            <tr v-for="(item, index) in buildingStore.building_lists" :key="index">
+              <td class="px-4 py-2 border-b dark:border-gray-700 border-slate-200">
+                {{ index + 1 }}
+              </td>
+              <td
+                class="capitalize px-4 py-2 border-b dark:border-gray-700 border-slate-200 font-Kantumruy"
+              >
+                {{ item.name }}
+              </td>
+
+              <td
+                class="capitalize px-4 py-2 border-b dark:border-gray-700 border-slate-200 font-Kantumruy"
+              >
+                {{ item.gender }}
+              </td>
+              <td class="px-4 py-2 border-b dark:border-gray-700 border-slate-200 text-center">
+                {{ item.total_room }}
+              </td>
+              <td class="px-4 py-2 border-b dark:border-gray-700 border-slate-200 text-center">
+                <div class="flex justify-center items-center gap-2">
+                  <button
+                    @click="viewFunction(item.id)"
+                    class="text-white bg-amber-400 hover:bg-amber-300 rounded-md p-0.5 cursor-pointer"
+                    title="មើលព័ត៌មាន"
+                  >
+                    <component :is="View" class="size-6"></component>
+                  </button>
+                  <button
+                    class="text-white bg-blue-500 hover:bg-blue-400 rounded-md p-0.5 cursor-pointer"
+                    title="កែប្រែ"
+                  >
+                    <component :is="Edit" class="size-6"></component>
+                  </button>
+                  <button
+                    class="text-white bg-red-500 hover:bg-red-400 rounded-md p-0.5 cursor-pointer"
+                    title="លុប"
+                  >
+                    <component :is="Delete" class="size-6"></component>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Block Pagination -->
+      <div class="w-full p-3 pt-1 flex justify-end items-center gap-1 mt-2">
+        <!-- Prev -->
+        <button
+          class="p-2 border border-slate-300 size-7 flex justify-center items-center rounded-md rotate-180 cursor-pointer"
+          title="ថយក្រោយ"
+        >
+          <component :is="Arror"></component>
+        </button>
+
+        <!-- Pages -->
+        <button
+          v-for="page in [1, 2, 3]"
+          :key="page"
+          class="p-2 border border-slate-300 size-7 flex justify-center items-center rounded-md cursor-pointer"
+        >
+          <span class="font-Kantumruy">{{ page }}</span>
+        </button>
+
+        <!-- Next -->
+        <button
+          class="p-2 border border-slate-300 size-7 flex justify-center items-center rounded-md cursor-pointer"
+          title="បន្ទាប់"
+        >
+          <component :is="Arror"></component>
+        </button>
+      </div>
+    </div>
+  </div>
 </template>

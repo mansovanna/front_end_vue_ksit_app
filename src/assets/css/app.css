@@ -1,37 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap');
 @import 'tailwindcss';
 
-body {
-  font-family: 'Roboto', 'Asap', 'Kantumruy Pro', 'Roboto Slab', sans-serif;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-roboto: 'Roboto', 'sans-serif';
-  --font-asap: 'Asap', 'sans-serif';
-  --font-kantumruy-pro: 'Kantumruy Pro', 'sans-serif';
-  --font-roboto-slab: 'Roboto Slab', 'serif';
-  --color-box: #ffefe6;
-  --color-primary: #112dff;
-  --color-info: #11a4ff;
-  --color-secondary: #6c11ff;
+  --color-dark: #0f172b;
+  --color-warning: #f0b13b;
+  --font-Kantumruy: 'Kantumruy Pro', sans-serif;
+  --font-asap: 'Asap', sans-serif;
 }
 
-@layer utilities {
-  /* base scrollbar hidden */
-  .sidebar-scrollbar::-webkit-scrollbar {
-    width: 5px;
-    background: transparent;
-  }
+#scroll-bar-group:hover > .set-scrollbar::-webkit-scrollbar-thumb {
+  background: #555;
+}
 
-  .sidebar-scrollbar::-webkit-scrollbar-thumb {
-    background-color: transparent; /* hide thumb */
-    border-radius: 9999px;
-    transition: background-color 0.3s ease;
-  }
+/* styles.css or inside a component's <style> block */
+.set-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
 
-  /* show on hover */
-  .sidebar-scrollbar:hover::-webkit-scrollbar-thumb {
-    background-color: #9ca3af; /* gray-400 */
-  }
+.set-scrollbar::-webkit-scrollbar-track {
+  background: transperance;
+}
+/* .set-scrollbar::-webkit-scrollbar-track:hover {
+  background: #333;
+} */
+.set-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transperance;
+  border-radius: 6px;
+}
+.set-scrollbar-hide {
+  -ms-overflow-style: none; /* IE និង Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.set-scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari និង Opera */
 }

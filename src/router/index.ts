@@ -1,174 +1,198 @@
-import BuildingList from '@/views/admin/BuildingList.vue'
+import AdminLayouts from '@/layouts/AdminLayouts.vue'
 import Dashboard from '@/views/admin/Dashboard.vue'
-import LeaveList from '@/views/admin/LeaveList.vue'
-import PaymentList from '@/views/admin/PaymentList.vue'
-import RequestStay from '@/views/admin/RequestStay.vue'
-import StaffList from '@/views/admin/StaffList.vue'
-import AnnouncementList from '@/views/admin/AnnouncementList.vue'
-import Students from '@/views/admin/Students.vue'
-import AdminScreen from '@/widgets/AdminScreen.vue'
 import NotFound from '@/widgets/NotFound.vue'
+import { useThemeStore } from '@/stores/darkMode'
 import { createRouter, createWebHistory } from 'vue-router'
-import Policy from '@/views/admin/Policy.vue'
-import Login from '@/views/auth/Login.vue'
-import StudentScreen from '@/widgets/StudentScreen.vue'
-import Home from '@/views/student/Home.vue'
-import StaffLists from '@/views/student/StaffLists.vue'
-import Policys from '@/views/student/Policys.vue'
-import StudentProfile from '@/views/student/StudentProfile.vue'
-import StudentEditProfile from '@/views/student/StudentEditProfile.vue'
-import StudentSetting from '@/views/student/StudentSetting.vue'
-import Profile from '@/views/admin/Profile.vue'
-import EditProfile from '@/views/admin/EditProfile.vue'
-import Setting from '@/views/admin/Setting.vue'
-import HistoryPayment from '@/views/student/HistoryPayment.vue'
-import HistoryLeave from '@/views/student/HistoryLeave.vue'
-import StudentAnnouncement from '@/views/student/StudentAnnouncement.vue'
-import RequestLeaveStudent from '@/views/student/RequestLeaveStudent.vue'
+import BuildingList from '@/views/admin/BuildingList.vue'
+import Staff from '@/views/admin/Staff.vue'
+import Announcement from '@/views/admin/Announcement.vue'
+import StaffView from '@/views/admin/StaffView.vue'
+import BuildingDetails from '@/views/admin/BuildingDetails.vue'
+import RoomList from '@/views/admin/RoomList.vue'
+import AssignStudent from '@/views/admin/AssignStudent.vue'
+import PaymentList from '@/views/admin/PaymentList.vue'
+import StudentLayouts from '@/layouts/StudentLayouts.vue'
+import Home from '@/views/user/Home.vue'
+import StudentProfile from '@/views/admin/StudentProfile.vue'
+import LeaveRequest from '@/views/admin/LeaveRequest.vue'
+import StudentRequestStay from '@/views/admin/StudentRequestStay.vue'
+import StudentList from '@/views/admin/StudentList.vue'
+import Policy from '@/views/user/Policy.vue'
+import Register from '@/views/user/Register.vue'
+import Login from '@/views/Login.vue'
+import Profile from '@/views/user/Profile.vue'
+import HistoryPayments from '@/views/user/HistoryPayments.vue'
+import HistoryLeaves from '@/views/user/HistoryLeaves.vue'
+import HistoryStays from '@/views/user/HistoryStays.vue'
+import DetailsStay from '@/views/user/DetailsStay.vue'
+import ReportPayment from '@/views/admin/ReportPayment.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/login',
-      name: 'login',
-      component: Login,
-    },
-    // Admin -------------------------------
-    {
       path: '/admin',
       name: 'admin',
-      component: AdminScreen,
+      component: AdminLayouts,
+      redirect: { name: 'dashboard' },
+      meta: { title: 'Admin' },
       children: [
         {
-          path: '',
+          path: 'dashboard',
           name: 'dashboard',
           component: Dashboard,
-        },
-        {
-          path: 'student',
-          name: 'student',
-          component: Students,
-        },
-        {
-          path: 'stay-list',
-          name: 'stay-list',
-          component: RequestStay,
-        },
-        {
-          path: 'leave-list',
-          name: 'leave-list',
-          component: LeaveList,
-        },
-        {
-          path: 'payment-list',
-          name: 'payment-list',
-          component: PaymentList,
+          meta: { title: 'Admin Dashboard' },
         },
         {
           path: 'building-list',
           name: 'building-list',
           component: BuildingList,
+          meta: { title: 'Admin Build List' },
         },
         {
-          path: 'stff-list',
-          name: 'stff-list',
-          component: StaffList,
+          path: 'building-detail/:id',
+          name: 'building-detail',
+          component: BuildingDetails,
+          meta: { title: 'Admin Build Details' },
         },
         {
-          path: 'announcment-list',
-          name: 'announcment-list',
-          component: AnnouncementList,
+          path: 'room-list',
+          name: 'room-list',
+          component: RoomList,
+          meta: { title: 'Admin Room List' },
         },
         {
-          path: 'policy',
-          name: 'policy',
-          component: Policy,
+          path: 'room-assign/:id',
+          name: 'room-assign',
+          component: AssignStudent,
+          meta: { title: 'Admin Assign Student to Room' },
         },
         {
-          path: 'profile',
-          name: 'profile',
-          component: Profile,
+          path: 'staff-list',
+          name: 'staff-list',
+          component: Staff,
+          meta: { title: 'Admin | Staff List' },
         },
         {
-          path: 'edit-profile',
-          name: 'edit-profile',
-          component: EditProfile,
+          path: 'announcement-list',
+          name: 'announcement-list',
+          component: Announcement,
+          meta: { title: 'Admin | Announcement' },
         },
         {
-          path: 'setting',
-          name: 'setting',
-          component: Setting,
+          path: 'staff-view/:id',
+          name: 'staff-view',
+          component: StaffView,
+          meta: { title: 'Admin | Staff View' },
+        },
+        {
+          path: 'payment-list',
+          name: 'payment-list',
+          component: PaymentList,
+          meta: { title: 'Admin | Payment List' },
+        },
+        {
+          path: 'leave-request',
+          name: 'leave-request',
+          component: LeaveRequest,
+        },
+        {
+          path: 'student-request-stays',
+          name: 'student-request-stays',
+          component: StudentRequestStay,
+        },
+        {
+          path: 'student-lists',
+          name: 'student-lists',
+          component: StudentList,
+        },
+        {
+          path: 'students-profile/:id',
+          name: 'students-profile',
+          component: StudentProfile,
+        },
+        {
+          path: 'report-paymenteds',
+          name: 'report-paymenteds',
+          component: ReportPayment,
         },
       ],
     },
+    // Student -----------------
+    {
+      path: '/student-register',
+      name: 'student-register',
+      component: Register,
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: Login,
+    },
 
-    // Student ----------------------
     {
       path: '/',
-      name: 'user',
-      component: StudentScreen,
+      name: 'users',
+      component: StudentLayouts,
       children: [
         {
           path: '',
-          name: 'home',
+          name: 'student-home',
           component: Home,
         },
-        {
-          path: 'student-staff',
-          name: 'student-staff',
-          component: StaffLists,
-        },
+
         {
           path: 'student-policy',
           name: 'student-policy',
-          component: Policys,
+          component: Policy,
         },
         {
           path: 'student-profile',
           name: 'student-profile',
-          component: StudentProfile,
-        },
-        {
-          path: 'student-edit-profile',
-          name: 'student-edit-profile',
-          component: StudentEditProfile,
-        },
-        {
-          path: 'student-setting',
-          name: 'student-setting',
-          component: StudentSetting,
+          component: Profile,
         },
         {
           path: 'history-payment',
           name: 'history-payment',
-          component: HistoryPayment,
+          component: HistoryPayments,
         },
         {
           path: 'history-leave',
           name: 'history-leave',
-          component: HistoryLeave,
+          component: HistoryLeaves,
         },
         {
-          path: 'student-announcement',
-          name: 'student-announcement',
-          component: StudentAnnouncement,
+          path: 'history-stay',
+          name: 'history-stay',
+          component: HistoryStays,
         },
         {
-          path: 'form-request-leave',
-          name: 'form-request-leave',
-          component: RequestLeaveStudent,
+          path: 'details-stay/:id',
+          name: 'details-stay',
+          component: DetailsStay,
         },
       ],
     },
 
-    // 404
+    // ... other routes
     {
-      path: '/:pathMatch(.*)*',
-      name: 'not-found',
+      path: '/:pathMatch(.*)*', // Catch-all route for 404s
+      name: 'NotFound',
       component: NotFound,
     },
   ],
+})
+router.beforeEach((to, from, next) => {
+  // // check Dark Mode ---------------------
+  // const isDark =
+  //   localStorage.theme === 'dark' ||
+  //   (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+
+  // document.documentElement.classList.toggle('dark', isDark)
+  useThemeStore().applyTheme()
+  // End Check Dark Mode ------------------
+
+  next() // Proceed to the next route
 })
 
 export default router
